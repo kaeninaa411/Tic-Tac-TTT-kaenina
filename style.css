@@ -1,0 +1,288 @@
+/* --- Global Styles & Colors --- */
+:root {
+    --color-dark-bg: #1A1A2E; /* Deep Navy Background */
+    --color-light-text: #EAEAEA;
+    --color-accent-neon: #00FFC0; /* Neon Cyan */
+    --color-player-x: #FF5733; /* Bright Red-Orange for X */
+    --color-player-o: #33FFBD; /* Bright Green for O */
+    --font-family-main: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-main);
+    color: var(--color-light-text);
+    background-color: var(--color-dark-bg);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-light-text);
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- Header & Navigation --- */
+.main-header {
+    background-color: #2C2C40;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-accent-neon);
+    letter-spacing: 2px;
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 20px;
+}
+
+.main-nav a {
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: var(--color-accent-neon);
+}
+
+/* --- Game Section --- */
+.game-section {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 5%;
+}
+
+.game-container {
+    background-color: #2C2C40;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0, 255, 192, 0.2); /* Neon glow effect */
+    max-width: 400px;
+    width: 100%;
+}
+
+.game-container h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--color-light-text);
+}
+
+.game-status {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-accent-neon);
+    margin-bottom: 20px;
+    height: 30px; /* To prevent layout shift */
+}
+
+/* --- Tic-Tac-Toe Board Styling --- */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 5px;
+    width: 300px; /* Fixed size for board */
+    height: 300px;
+    margin: 0 auto 20px auto;
+    background-color: var(--color-dark-bg);
+    border: 5px solid var(--color-accent-neon);
+}
+
+.cell {
+    background-color: #383852;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    user-select: none;
+}
+
+.cell:hover {
+    background-color: #4A4A6B;
+}
+
+/* Animation for the win line */
+.cell.win {
+    background-color: var(--color-accent-neon);
+    color: var(--color-dark-bg);
+    animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        box-shadow: 0 0 5px var(--color-accent-neon);
+    }
+    to {
+        box-shadow: 0 0 15px var(--color-accent-neon);
+    }
+}
+
+/* Player Marks Styling */
+.cell.X {
+    color: var(--color-player-x);
+    /* Animation for mark placement */
+    animation: popIn 0.3s ease-out;
+}
+
+.cell.O {
+    color: var(--color-player-o);
+    /* Animation for mark placement */
+    animation: popIn 0.3s ease-out;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    80% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+.reset-button {
+    background-color: var(--color-player-x);
+    color: var(--color-light-text);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.reset-button:hover {
+    background-color: #C73B1B;
+    transform: translateY(-2px);
+}
+
+.reset-button i {
+    margin-right: 8px;
+}
+
+
+/* --- Info Section --- */
+.info-section {
+    padding: 50px 5%;
+    text-align: center;
+    background-color: #232338;
+}
+
+.info-section h2 {
+    color: var(--color-accent-neon);
+    margin-bottom: 20px;
+}
+
+.info-section ul {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+    display: inline-block; /* To center the list */
+}
+
+.info-section li {
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 20px 5%;
+    background-color: var(--color-dark-bg);
+    color: #999;
+    font-size: 0.9rem;
+}
+
+/* --- Mobile Specific: Fixed Bottom Button --- */
+.mobile-play-btn {
+    display: none; /* Hidden by default on desktop */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-player-o);
+    color: var(--color-dark-bg);
+    text-align: center;
+    padding: 15px 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    z-index: 999;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.5);
+    transition: background-color 0.3s ease;
+}
+
+.mobile-play-btn:hover {
+    background-color: #24CC96;
+}
+
+/* --- Responsive Design (Media Queries) --- */
+
+@media (max-width: 768px) {
+    .main-nav {
+        display: none; /* Hide main navigation on smaller screens */
+    }
+
+    /* Show the fixed bottom button on mobile/tablet */
+    .mobile-play-btn {
+        display: block;
+    }
+
+    /* Add padding to the bottom of the body so content isn't hidden by the fixed button */
+    body {
+        padding-bottom: 60px;
+    }
+
+    .game-container {
+        padding: 20px;
+    }
+
+    .board {
+        width: 280px;
+        height: 280px;
+    }
+
+    .cell {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-text {
+        font-size: 1.5rem;
+    }
+
+    .board {
+        width: 250px;
+        height: 250px;
+    }
+
+    .cell {
+        font-size: 2.2rem;
+    }
+
+    .game-container h1 {
+        font-size: 1.6rem;
+    }
+}
